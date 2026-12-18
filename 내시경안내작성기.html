@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>내시경 영어 안내 작성기</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#edf4f2;color:#19362f;font:16px/1.55 system-ui,'Malgun Gothic',sans-serif}main{max-width:1000px;margin:auto;padding:20px 14px 48px}header,section,article{background:white;border:1px solid #d0e0da;border-radius:14px;padding:16px;margin-bottom:12px}header{border-top:5px solid #176c5a}h1,h2,h3,p{margin:0 0 9px}h1{font-size:26px}h2{font-size:20px}h3{font-size:17px}.muted,small{color:#506960;font-size:14px}.notice{background:#fff3dc;padding:10px;border-radius:8px;color:#69491d;margin:10px 0}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}label{display:block;font-size:14px;font-weight:650}select,textarea,input{font:inherit;color:inherit;border:1px solid #a9c2b8;border-radius:8px;padding:9px;width:100%;background:#fff}textarea{resize:vertical;min-height:78px}button,.button{font:inherit;font-weight:650;background:#176c5a;color:white;border:0;border-radius:9px;padding:9px 13px;cursor:pointer;text-decoration:none;display:inline-block}button.secondary,.button.secondary{background:#e1efea;color:#195846}button:disabled{opacity:.55;cursor:default}.actions,.tabs{display:flex;gap:7px;flex-wrap:wrap;margin:9px 0;align-items:center}.tabs button[aria-pressed=true]{background:#176c5a;color:white}.phrase{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px;margin:7px 0}.en{font-size:19px;font-weight:700}.ko{font-size:15px}.hint{font-size:13px;color:#755326}.status{min-height:23px;color:#315b4d;font-size:14px}a{color:#176c5a}.check{display:flex;gap:7px;align-items:center;font-weight:500}.check input{width:auto}#output{font-size:19px}details{margin:10px 0}summary{cursor:pointer;font-weight:650}@media(max-width:650px){.grid{grid-template-columns:1fr 1fr}.phrase{display:block}main{padding:10px}}
+</style></head><body><main>
+<header><h1>내시경 영어 안내 작성기</h1><p class="muted">검사 상황을 고르고 짧은 영어 안내를 들려주세요.</p><div class="notice">환자 이름·전화번호·주민번호 등 개인정보는 직접 입력하지 마세요. 의료진이 확인한 안내만 사용하세요.</div><a href="조사분석과의료용어.html">조사 자료와 의료용어 보기</a> · <a href="조사분석과의료용어.html#lesions">병변 설명 용어 바로 보기</a></header>
+<section><h2>1. 검사 상황 선택</h2><div class="grid">
+<label>검사 종류<select id="proc"><option value="upper">위내시경</option><option value="colon">대장내시경</option><option value="both">위·대장 모두</option></select></label>
+<label>진정제 사용<select id="sed"><option value="">아직 모름</option><option value="true">사용함</option><option value="false">사용 안 함</option></select></label>
+<label>목 마취 스프레이<select id="throat"><option value="">아직 모름</option><option value="true">사용함 / 예정</option><option value="false">사용 안 함</option></select></label>
+<label>조직검사<select id="biopsy"><option value="">아직 모름</option><option value="true">채취함</option><option value="false">채취 안 함</option></select></label>
+<label>용종 제거<select id="polyp"><option value="">아직 모름</option><option value="true">제거함</option><option value="false">제거 안 함</option></select></label>
+<label>검체 검사 의뢰<select id="lab"><option value="">아직 모름</option><option value="true">의뢰 확인</option><option value="false">의뢰 안 함</option></select></label></div>
+<p class="muted">확인된 조건만 선택하세요. 선택한 조건에 맞는 문장이 아래에 표시됩니다.</p></section>
+<section><h2>상황별 안내문 만들기</h2><p class="muted">선택한 조건에 맞춰 입실부터 퇴실까지 안내문을 만듭니다. 실제 상황에 맞지 않는 문장은 체크를 해제하세요.</p><div class="actions"><button id="build">안내문 만들기</button><button class="secondary" id="copyPlan" disabled>선택한 안내문 복사</button></div><div id="plan" aria-live="polite"></div></section>
+<section><h2>2. 안내 문장 고르기</h2><label>문장 검색<input id="search" placeholder="예: 어지러움, biopsy"></label><div id="tabs" class="tabs"></div><div id="count" class="status" aria-live="polite"></div><div id="list"></div></section>
+<section><h2>3. 원하는 한글 직접 입력</h2><p class="muted">짧은 안내를 한 문장씩 입력하세요. 번역 자료가 준비된 Chrome에서는 기기 안에서 번역합니다.</p>
+<label>한글 문장<textarea id="ko" placeholder="예: 천천히 숨을 쉬어 주세요."></textarea></label>
+<div class="actions"><button id="translate">영어로 바꾸기</button><button class="secondary" id="clear">지우기</button></div>
+<div id="translationState" class="status" aria-live="polite"></div>
+<div id="downloadBox" hidden class="notice">자유로운 문장 번역에는 Chrome의 기기 내 번역 자료가 필요할 수 있습니다. 내려받기에는 인터넷과 저장 공간이 필요합니다. 입력 문장은 외부 번역 서비스로 보내지 않습니다.<div class="actions"><button id="enable">번역 자료 내려받기 허용</button></div></div>
+<label>영어 문장 · 확인 후 수정 가능<textarea id="output" placeholder="번역 결과가 여기에 표시됩니다."></textarea></label>
+<div class="actions"><button id="speak">영어 듣기</button><button id="saveAudio" class="secondary">WAV 저장</button><button id="copy" class="secondary">영어 복사</button></div>
+<p class="muted">직접 입력한 번역은 의료진이 의미를 확인한 뒤 사용하세요. 음성은 기기 안의 영어 목소리를 사용합니다.</p><div id="audioState" class="status" aria-live="polite"></div></section>
+<section><h2>사용 시 주의</h2><p class="muted">동의·위험 설명·약 복용 변경·퇴실 판단은 담당 의료진이 진행하세요. 이해가 어려우면 의료 통역을 요청하세요. 안내 문장은 개별 환자의 지시를 대신하지 않습니다.</p><p class="muted">직접 입력한 문장은 기기 내 음성 합성으로 읽습니다. 발음과 번역을 확인해 주세요.</p><a href="내시경영어안내.html">기존 음성 안내 열기</a> · <a href="음성합성/출처.txt">음성 합성 출처</a></section>
+</main><script src="문장자료.js"></script><script src="음성합성/speakGenerator.js"></script><script src="작성기.js"></script></body></html>
